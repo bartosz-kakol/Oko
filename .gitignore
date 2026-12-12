@@ -1,0 +1,37 @@
+# Local secrets and machine-specific config: the server URL and the dev attest bypass token
+Config/Local.xcconfig
+*.local.xcconfig
+.env
+.env.*
+
+# Signing and App Store Connect credentials
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+
+# Xcode per-user state and build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+
+# SwiftPM
+.build/
+.swiftpm/
+OkoKit/.build/
+OkoKit/.swiftpm/
+
+# Claude Code: personal settings and worktrees (CLAUDE.md and .claude/settings.json stay shared)
+.claude/settings.local.json
+.claude/worktrees/
+
+# macOS
+.DS_Store

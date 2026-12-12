@@ -1,0 +1,607 @@
+[
+  {
+    "description" : "[device confirms] Start a countdown timer on the phone.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "duration_seconds" : {
+          "description" : "Length of the timer in seconds.",
+          "maximum" : 86400,
+          "minimum" : 1,
+          "type" : "integer"
+        },
+        "label" : {
+          "description" : "Optional short name, e.g. \"pasta\".",
+          "maxLength" : 40,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "duration_seconds"
+      ],
+      "type" : "object"
+    },
+    "name" : "set_timer"
+  },
+  {
+    "description" : "[device confirms] Set an alarm at a local time. Pass `date` for a one-off alarm on a given day, or `repeat` for a weekly alarm. With neither, the alarm rings at the next occurrence of `time`.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "date" : {
+          "description" : "Local date, YYYY-MM-DD. Not allowed together with `repeat`.",
+          "pattern" : "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type" : "string"
+        },
+        "label" : {
+          "description" : "Optional short name.",
+          "maxLength" : 40,
+          "type" : "string"
+        },
+        "repeat" : {
+          "description" : "Weekdays on which the alarm repeats.",
+          "items" : {
+            "enum" : [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "type" : "string"
+          },
+          "type" : "array",
+          "uniqueItems" : true
+        },
+        "time" : {
+          "description" : "Local time, HH:mm (24-hour).",
+          "pattern" : "^[0-2][0-9]:[0-5][0-9]$",
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "time"
+      ],
+      "type" : "object"
+    },
+    "name" : "set_alarm"
+  },
+  {
+    "description" : "List the alarms and timers that Oko has set, with their ids for cancel_alarm.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+
+      },
+      "type" : "object"
+    },
+    "name" : "list_alarms"
+  },
+  {
+    "description" : "[device confirms] Cancel an alarm or timer that Oko has set.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "alarm_id" : {
+          "description" : "An alarm id (a1, a2, …) from list_alarms, set_alarm or set_timer.",
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "alarm_id"
+      ],
+      "type" : "object"
+    },
+    "name" : "cancel_alarm"
+  },
+  {
+    "description" : "List the calendars and reminder lists the user allows Oko to use, and which ones are the defaults and writable.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+
+      },
+      "type" : "object"
+    },
+    "name" : "list_calendars"
+  },
+  {
+    "description" : "Find calendar events that overlap a time range, sorted by start. Returns at most 25 events with ids (e1, e2, …) for update_event and delete_event.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "calendar" : {
+          "description" : "Only this calendar, by name from list_calendars.",
+          "type" : "string"
+        },
+        "from" : {
+          "description" : "Range start: YYYY-MM-DD or YYYY-MM-DDTHH:mm, local time.",
+          "type" : "string"
+        },
+        "text" : {
+          "description" : "Only events whose title or location contains this text.",
+          "maxLength" : 100,
+          "type" : "string"
+        },
+        "to" : {
+          "description" : "Range end (exclusive), after `from`, at most 62 days later. Same formats.",
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "from",
+        "to"
+      ],
+      "type" : "object"
+    },
+    "name" : "query_events"
+  },
+  {
+    "description" : "[device confirms] Create a calendar event. Without `end`, a timed event lasts one hour and an all-day event lasts one day.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "all_day" : {
+          "description" : "Defaults to true when `start` is a date without a time.",
+          "type" : "boolean"
+        },
+        "calendar" : {
+          "description" : "A writable calendar, by name. Defaults to the user's default calendar.",
+          "type" : "string"
+        },
+        "end" : {
+          "description" : "Not before `start`. For all-day events, the last day (inclusive).",
+          "type" : "string"
+        },
+        "location" : {
+          "maxLength" : 200,
+          "type" : "string"
+        },
+        "notes" : {
+          "maxLength" : 1000,
+          "type" : "string"
+        },
+        "start" : {
+          "description" : "YYYY-MM-DDTHH:mm, or YYYY-MM-DD for an all-day event. Local time.",
+          "type" : "string"
+        },
+        "title" : {
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "title",
+        "start"
+      ],
+      "type" : "object"
+    },
+    "name" : "create_event"
+  },
+  {
+    "description" : "[device confirms] Change an existing calendar event. Pass only the fields that change. The user approves the change on the phone.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "all_day" : {
+          "type" : "boolean"
+        },
+        "calendar" : {
+          "description" : "Move the event to this writable calendar, by name.",
+          "type" : "string"
+        },
+        "end" : {
+          "type" : "string"
+        },
+        "event_id" : {
+          "description" : "An event id (e1, e2, …) from query_events or create_event.",
+          "type" : "string"
+        },
+        "location" : {
+          "maxLength" : 200,
+          "type" : "string"
+        },
+        "notes" : {
+          "maxLength" : 1000,
+          "type" : "string"
+        },
+        "span" : {
+          "description" : "For repeating events: this occurrence only (default), or this and all future ones.",
+          "enum" : [
+            "this",
+            "future"
+          ],
+          "type" : "string"
+        },
+        "start" : {
+          "description" : "YYYY-MM-DDTHH:mm or YYYY-MM-DD, local time. The duration is kept if `end` is not passed.",
+          "type" : "string"
+        },
+        "title" : {
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "event_id"
+      ],
+      "type" : "object"
+    },
+    "name" : "update_event"
+  },
+  {
+    "description" : "[device confirms] Delete a calendar event. The user approves the deletion on the phone.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "event_id" : {
+          "description" : "An event id (e1, e2, …) from query_events or create_event.",
+          "type" : "string"
+        },
+        "span" : {
+          "description" : "For repeating events: this occurrence only (default), or this and all future ones.",
+          "enum" : [
+            "this",
+            "future"
+          ],
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "event_id"
+      ],
+      "type" : "object"
+    },
+    "name" : "delete_event"
+  },
+  {
+    "description" : "Find reminders, sorted by due date (reminders without one last). Returns at most 25 reminders with ids (r1, r2, …) for update_reminder and delete_reminder.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "due_from" : {
+          "description" : "Only reminders due at or after this: YYYY-MM-DD or YYYY-MM-DDTHH:mm.",
+          "type" : "string"
+        },
+        "due_to" : {
+          "description" : "Only reminders due before this. Same formats.",
+          "type" : "string"
+        },
+        "list" : {
+          "description" : "Only this reminder list, by name from list_calendars.",
+          "type" : "string"
+        },
+        "status" : {
+          "description" : "Defaults to incomplete.",
+          "enum" : [
+            "incomplete",
+            "completed",
+            "all"
+          ],
+          "type" : "string"
+        },
+        "text" : {
+          "description" : "Only reminders whose title contains this text.",
+          "maxLength" : 100,
+          "type" : "string"
+        }
+      },
+      "type" : "object"
+    },
+    "name" : "query_reminders"
+  },
+  {
+    "description" : "[device confirms] Create a reminder.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "due" : {
+          "description" : "YYYY-MM-DDTHH:mm, or YYYY-MM-DD for a day without a time. Local time.",
+          "type" : "string"
+        },
+        "list" : {
+          "description" : "A writable reminder list, by name. Defaults to the user's default list.",
+          "type" : "string"
+        },
+        "notes" : {
+          "maxLength" : 1000,
+          "type" : "string"
+        },
+        "priority" : {
+          "enum" : [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "type" : "string"
+        },
+        "title" : {
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "title"
+      ],
+      "type" : "object"
+    },
+    "name" : "create_reminder"
+  },
+  {
+    "description" : "[device confirms] Change a reminder or mark it completed. Pass only the fields that change. The user approves the change on the phone, except when it only marks the reminder completed.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "completed" : {
+          "type" : "boolean"
+        },
+        "due" : {
+          "description" : "New due date (YYYY-MM-DD or YYYY-MM-DDTHH:mm), or null to remove it.",
+          "type" : [
+            "string",
+            "null"
+          ]
+        },
+        "list" : {
+          "description" : "Move the reminder to this writable list, by name.",
+          "type" : "string"
+        },
+        "notes" : {
+          "maxLength" : 1000,
+          "type" : "string"
+        },
+        "priority" : {
+          "enum" : [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "type" : "string"
+        },
+        "reminder_id" : {
+          "description" : "A reminder id (r1, r2, …) from query_reminders or create_reminder.",
+          "type" : "string"
+        },
+        "title" : {
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "reminder_id"
+      ],
+      "type" : "object"
+    },
+    "name" : "update_reminder"
+  },
+  {
+    "description" : "[device confirms] Delete a reminder. The user approves the deletion on the phone.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "reminder_id" : {
+          "description" : "A reminder id (r1, r2, …) from query_reminders or create_reminder.",
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "reminder_id"
+      ],
+      "type" : "object"
+    },
+    "name" : "delete_reminder"
+  },
+  {
+    "description" : "Look up contacts by a spoken name. Understands Polish inflected forms and diminutives (\"Kasi\" finds \"Katarzyna\"). Returns up to 5 matches, best first, with ids (c1, c2, …), phone numbers and e-mail addresses.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "name" : {
+          "description" : "The name as the user said it.",
+          "maxLength" : 100,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "name"
+      ],
+      "type" : "object"
+    },
+    "name" : "find_contact"
+  },
+  {
+    "description" : "[device confirms] Start a phone call. Pass exactly one of `contact` or `phone_number`. The session ends when the call starts.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "contact" : {
+          "description" : "A contact id (c1, …) from find_contact, or the name as the user said it.",
+          "maxLength" : 100,
+          "type" : "string"
+        },
+        "phone_label" : {
+          "description" : "Which of the contact's numbers to use, by label (e.g. \"mobile\", \"work\").",
+          "type" : "string"
+        },
+        "phone_number" : {
+          "description" : "A number the user dictated.",
+          "maxLength" : 32,
+          "type" : "string"
+        }
+      },
+      "type" : "object"
+    },
+    "name" : "start_call"
+  },
+  {
+    "description" : "[device confirms] Open a pre-filled text message for the user to review and send. Pass exactly one of `contact` or `phone_number`. The result says whether the user sent it.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "body" : {
+          "description" : "The message text, written as the user would write it.",
+          "maxLength" : 1000,
+          "minLength" : 1,
+          "type" : "string"
+        },
+        "contact" : {
+          "description" : "A contact id (c1, …) from find_contact, or the name as the user said it.",
+          "maxLength" : 100,
+          "type" : "string"
+        },
+        "phone_number" : {
+          "maxLength" : 32,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "body"
+      ],
+      "type" : "object"
+    },
+    "name" : "compose_message"
+  },
+  {
+    "description" : "[device confirms] Find and play music in Apple Music. The session ends when playback starts. When the user names another music app that has its own tool, or the context names one as the default music app, use that app's tool instead.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "kind" : {
+          "description" : "Defaults to any.",
+          "enum" : [
+            "song",
+            "album",
+            "artist",
+            "playlist",
+            "station",
+            "any"
+          ],
+          "type" : "string"
+        },
+        "query" : {
+          "description" : "What to search for, e.g. an artist, album or song title.",
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        },
+        "shuffle" : {
+          "type" : "boolean"
+        },
+        "source" : {
+          "description" : "The user's library, the Apple Music catalog, or both (default).",
+          "enum" : [
+            "library",
+            "catalog",
+            "any"
+          ],
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "query"
+      ],
+      "type" : "object"
+    },
+    "name" : "play_music"
+  },
+  {
+    "description" : "[device confirms] Pause, resume or skip the music playing in Apple Music. It can't control other apps.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "action" : {
+          "enum" : [
+            "pause",
+            "resume",
+            "next",
+            "previous"
+          ],
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "action"
+      ],
+      "type" : "object"
+    },
+    "name" : "music_control"
+  },
+  {
+    "cache_control" : {
+      "type" : "ephemeral"
+    },
+    "description" : "Get the phone's current location: place name, street, city, country, and coordinates rounded to about 100 m.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+
+      },
+      "type" : "object"
+    },
+    "name" : "current_location"
+  },
+  {
+    "description" : "[device confirms] Open Spotify with its search for the query. Spotify doesn't start playing: the user picks a result there. The session ends when Spotify opens. Use it when the user names Spotify, or when the context names Spotify as the default music app and the user names no other app.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "query" : {
+          "description" : "What to search for, e.g. an artist, album, song or playlist.",
+          "maxLength" : 200,
+          "minLength" : 1,
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "query"
+      ],
+      "type" : "object"
+    },
+    "name" : "spotify_search"
+  },
+  {
+    "description" : "[device confirms] Open the user's Liked Songs in Spotify. Spotify doesn't start playing: the user taps play there. The session ends when Spotify opens. Use it when the user asks for their liked or saved songs, and either names Spotify or the context names Spotify as the default music app.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+
+      },
+      "type" : "object"
+    },
+    "name" : "spotify_liked_songs"
+  },
+  {
+    "description" : "Run one of the user's Apple Shortcuts listed in the system prompt. If the shortcut returns text, you get it as `output`; otherwise the phone confirms the run itself.",
+    "input_schema" : {
+      "additionalProperties" : false,
+      "properties" : {
+        "input" : {
+          "description" : "Text to pass in, only for shortcuts that take input.",
+          "maxLength" : 1000,
+          "type" : "string"
+        },
+        "shortcut" : {
+          "description" : "The shortcut's id (s1, s2, …).",
+          "enum" : [
+            "s1"
+          ],
+          "type" : "string"
+        }
+      },
+      "required" : [
+        "shortcut"
+      ],
+      "type" : "object"
+    },
+    "name" : "run_shortcut"
+  }
+]

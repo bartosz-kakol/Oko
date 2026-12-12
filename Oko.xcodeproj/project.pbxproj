@@ -6,20 +6,108 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1A8E68FE30934F82006F63A2 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A8E68FD30934F82006F63A2 /* WidgetKit.framework */; };
+		1A8E690030934F82006F63A2 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A8E68FF30934F82006F63A2 /* SwiftUI.framework */; };
+		1A8E690B30934F83006F63A2 /* OkoWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A8E68FB30934F82006F63A2 /* OkoWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1AB0000000000000000000C1 /* OkoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AB0000000000000000000B1 /* OkoKit */; };
+		1AB0000000000000000000C2 /* OkoNameMatch in Frameworks */ = {isa = PBXBuildFile; productRef = 1AB0000000000000000000B2 /* OkoNameMatch */; };
+		1AB0000000000000000000C3 /* OkoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AB0000000000000000000B3 /* OkoKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1A8E690930934F83006F63A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A8E68DF30934CFF006F63A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A8E68FA30934F82006F63A2;
+			remoteInfo = OkoWidgetsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1A8E691030934F83006F63A2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				1A8E690B30934F83006F63A2 /* OkoWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1A8E68E730934CFF006F63A2 /* Oko.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Oko.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A8E68FB30934F82006F63A2 /* OkoWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OkoWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A8E68FD30934F82006F63A2 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		1A8E68FF30934F82006F63A2 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		1A8E691530934F87006F63A2 /* OkoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OkoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A8E692F3093523A006F63A2 /* OkoWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OkoWidgetsExtension.entitlements; sourceTree = "<group>"; };
+		1AAD03D0309524DC00DEBE29 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+		1AB0000000000000000000D1 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		1AB0000000000000000000D2 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		1AB0000000000000000000D3 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1A8E690C30934F83006F63A2 /* Exceptions for "OkoWidgets" folder in "OkoWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1A8E68FA30934F82006F63A2 /* OkoWidgetsExtension */;
+		};
+		1A8E69313093525C006F63A2 /* Exceptions for "Oko" folder in "Oko" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1A8E68E630934CFF006F63A2 /* Oko */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1A8E68E930934CFF006F63A2 /* Oko */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1A8E69313093525C006F63A2 /* Exceptions for "Oko" folder in "Oko" target */,
+			);
 			path = Oko;
+			sourceTree = "<group>";
+		};
+		1A8E690130934F82006F63A2 /* OkoWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1A8E690C30934F83006F63A2 /* Exceptions for "OkoWidgets" folder in "OkoWidgetsExtension" target */,
+			);
+			path = OkoWidgets;
+			sourceTree = "<group>";
+		};
+		1A8E691630934F87006F63A2 /* OkoTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OkoTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		1A8E68E430934CFF006F63A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				1AB0000000000000000000C1 /* OkoKit in Frameworks */,
+				1AB0000000000000000000C2 /* OkoNameMatch in Frameworks */,
+			);
+		};
+		1A8E68F830934F82006F63A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				1AB0000000000000000000C3 /* OkoKit in Frameworks */,
+				1A8E690030934F82006F63A2 /* SwiftUI.framework in Frameworks */,
+				1A8E68FE30934F82006F63A2 /* WidgetKit.framework in Frameworks */,
+			);
+		};
+		1A8E691230934F87006F63A2 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 			);
@@ -30,7 +118,12 @@
 		1A8E68DE30934CFF006F63A2 = {
 			isa = PBXGroup;
 			children = (
+				1A8E692F3093523A006F63A2 /* OkoWidgetsExtension.entitlements */,
 				1A8E68E930934CFF006F63A2 /* Oko */,
+				1A8E690130934F82006F63A2 /* OkoWidgets */,
+				1A8E691630934F87006F63A2 /* OkoTests */,
+				1A8E68FC30934F82006F63A2 /* Frameworks */,
+				1AB0000000000000000000E1 /* Config */,
 				1A8E68E830934CFF006F63A2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -39,8 +132,30 @@
 			isa = PBXGroup;
 			children = (
 				1A8E68E730934CFF006F63A2 /* Oko.app */,
+				1A8E68FB30934F82006F63A2 /* OkoWidgetsExtension.appex */,
+				1A8E691530934F87006F63A2 /* OkoTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		1A8E68FC30934F82006F63A2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1A8E68FD30934F82006F63A2 /* WidgetKit.framework */,
+				1A8E68FF30934F82006F63A2 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1AB0000000000000000000E1 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1AB0000000000000000000D1 /* Base.xcconfig */,
+				1AAD03D0309524DC00DEBE29 /* Local.xcconfig */,
+				1AB0000000000000000000D2 /* Debug.xcconfig */,
+				1AB0000000000000000000D3 /* Release.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -53,16 +168,63 @@
 				1A8E68E330934CFF006F63A2 /* Sources */,
 				1A8E68E430934CFF006F63A2 /* Frameworks */,
 				1A8E68E530934CFF006F63A2 /* Resources */,
+				1A8E691030934F83006F63A2 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				1A8E690A30934F83006F63A2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				1A8E68E930934CFF006F63A2 /* Oko */,
 			);
 			name = Oko;
+			packageProductDependencies = (
+				1AB0000000000000000000B1 /* OkoKit */,
+				1AB0000000000000000000B2 /* OkoNameMatch */,
+			);
 			productName = Oko;
 			productReference = 1A8E68E730934CFF006F63A2 /* Oko.app */;
 			productType = "com.apple.product-type.application";
+		};
+		1A8E68FA30934F82006F63A2 /* OkoWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A8E690D30934F83006F63A2 /* Build configuration list for PBXNativeTarget "OkoWidgetsExtension" */;
+			buildPhases = (
+				1A8E68F730934F82006F63A2 /* Sources */,
+				1A8E68F830934F82006F63A2 /* Frameworks */,
+				1A8E68F930934F82006F63A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				1A8E690130934F82006F63A2 /* OkoWidgets */,
+			);
+			name = OkoWidgetsExtension;
+			packageProductDependencies = (
+				1AB0000000000000000000B3 /* OkoKit */,
+			);
+			productName = OkoWidgetsExtension;
+			productReference = 1A8E68FB30934F82006F63A2 /* OkoWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		1A8E691430934F87006F63A2 /* OkoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A8E691930934F87006F63A2 /* Build configuration list for PBXNativeTarget "OkoTests" */;
+			buildPhases = (
+				1A8E691130934F87006F63A2 /* Sources */,
+				1A8E691230934F87006F63A2 /* Frameworks */,
+				1A8E691330934F87006F63A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				1A8E691630934F87006F63A2 /* OkoTests */,
+			);
+			name = OkoTests;
+			productName = OkoTests;
+			productReference = 1A8E691530934F87006F63A2 /* OkoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -77,6 +239,12 @@
 					1A8E68E630934CFF006F63A2 = {
 						CreatedOnToolsVersion = 27.1;
 					};
+					1A8E68FA30934F82006F63A2 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					1A8E691430934F87006F63A2 = {
+						CreatedOnToolsVersion = 27.1;
+					};
 				};
 			};
 			buildConfigurationList = 1A8E68E230934CFF006F63A2 /* Build configuration list for PBXProject "Oko" */;
@@ -85,21 +253,37 @@
 			knownRegions = (
 				en,
 				Base,
+				pl,
 			);
 			mainGroup = 1A8E68DE30934CFF006F63A2;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1AB0000000000000000000A1 /* XCLocalSwiftPackageReference "OkoKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1A8E68E830934CFF006F63A2 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				1A8E68E630934CFF006F63A2 /* Oko */,
+				1A8E68FA30934F82006F63A2 /* OkoWidgetsExtension */,
+				1A8E691430934F87006F63A2 /* OkoTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		1A8E68E530934CFF006F63A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		1A8E68F930934F82006F63A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		1A8E691330934F87006F63A2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -112,7 +296,25 @@
 			files = (
 			);
 		};
+		1A8E68F730934F82006F63A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		1A8E691130934F87006F63A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1A8E690A30934F83006F63A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A8E68FA30934F82006F63A2 /* OkoWidgetsExtension */;
+			targetProxy = 1A8E690930934F83006F63A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		1A8E68F230934D00006F63A2 /* Debug configuration for PBXProject "Oko" */ = {
@@ -168,7 +370,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -226,7 +428,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -238,65 +440,230 @@
 		};
 		1A8E68F530934D00006F63A2 /* Debug configuration for PBXNativeTarget "Oko" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AB0000000000000000000D2 /* Debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Oko/Oko.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NZ625X79RT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Oko/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Oko Dev";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphoneos*]" = "Oko Dev";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Oko plays music from Apple Music and your library.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Oko reads and changes calendar events when you ask it to.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Oko finds contacts to call or message and recognizes their names.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Oko tells you where you are when you ask.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Oko listens to your spoken requests.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Oko reads and changes reminders when you ask it to.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Oko transcribes your speech on this iPhone.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.Oko;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.Oko.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		1A8E68F630934D00006F63A2 /* Release configuration for PBXNativeTarget "Oko" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AB0000000000000000000D3 /* Release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Oko/Oko.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NZ625X79RT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Oko/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Oko;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Oko plays music from Apple Music and your library.";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Oko reads and changes calendar events when you ask it to.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Oko finds contacts to call or message and recognizes their names.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Oko tells you where you are when you ask.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Oko listens to your spoken requests.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Oko reads and changes reminders when you ask it to.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Oko transcribes your speech on this iPhone.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.Oko;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1A8E690E30934F83006F63A2 /* Debug configuration for PBXNativeTarget "OkoWidgetsExtension" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AB0000000000000000000D2 /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = OkoWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NZ625X79RT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OkoWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Oko;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.Oko.dev.OkoWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		1A8E690F30934F83006F63A2 /* Release configuration for PBXNativeTarget "OkoWidgetsExtension" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1AB0000000000000000000D3 /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = OkoWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NZ625X79RT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OkoWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Oko;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.Oko.OkoWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		1A8E691A30934F87006F63A2 /* Debug configuration for PBXNativeTarget "OkoTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NZ625X79RT;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.OkoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Oko.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Oko";
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		1A8E691B30934F87006F63A2 /* Release configuration for PBXNativeTarget "OkoTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NZ625X79RT;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.bartekk.OkoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Oko.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Oko";
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};
@@ -319,7 +686,48 @@
 			);
 			defaultConfigurationName = Release;
 		};
+		1A8E690D30934F83006F63A2 /* Build configuration list for PBXNativeTarget "OkoWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A8E690E30934F83006F63A2 /* Debug configuration for PBXNativeTarget "OkoWidgetsExtension" */,
+				1A8E690F30934F83006F63A2 /* Release configuration for PBXNativeTarget "OkoWidgetsExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		1A8E691930934F87006F63A2 /* Build configuration list for PBXNativeTarget "OkoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A8E691A30934F87006F63A2 /* Debug configuration for PBXNativeTarget "OkoTests" */,
+				1A8E691B30934F87006F63A2 /* Release configuration for PBXNativeTarget "OkoTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1AB0000000000000000000A1 /* XCLocalSwiftPackageReference "OkoKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = OkoKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1AB0000000000000000000B1 /* OkoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AB0000000000000000000A1 /* XCLocalSwiftPackageReference "OkoKit" */;
+			productName = OkoKit;
+		};
+		1AB0000000000000000000B2 /* OkoNameMatch */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AB0000000000000000000A1 /* XCLocalSwiftPackageReference "OkoKit" */;
+			productName = OkoNameMatch;
+		};
+		1AB0000000000000000000B3 /* OkoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AB0000000000000000000A1 /* XCLocalSwiftPackageReference "OkoKit" */;
+			productName = OkoKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1A8E68DF30934CFF006F63A2 /* Project object */;
 	validationLevel = 1;

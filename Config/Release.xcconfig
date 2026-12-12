@@ -1,0 +1,7 @@
+#include "Base.xcconfig"
+
+OKO_APP_ATTEST_ENVIRONMENT = production
+
+// The development bypass is compiled out of Release builds and MUST stay empty.
+OKO_DEV_ATTEST_BYPASS_TOKEN =
+// OKO_SERVER_URL comes from Config/Local.xcconfig (git-ignored), included by Base.xcconfig.

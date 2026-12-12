@@ -1,0 +1,7 @@
+// Copy to Config/Local.xcconfig (git-ignored) and fill in real values.
+
+OKO_SERVER_URL = https:/$()/oko.example.com
+
+// Simulator against a proxy on your Mac (started with OKO_ENV=local):
+// OKO_SERVER_URL_OVERRIDE = http:/$()/127.0.0.1:8000
+// OKO_DEV_ATTEST_BYPASS_TOKEN = some-long-random-string

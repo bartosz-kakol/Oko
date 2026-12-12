@@ -1,0 +1,30 @@
+// Shared configuration for the Oko app and the OkoWidgets extension.
+// These values are exposed through Info.plist keys and read by `AppConfig`.
+//
+// NOTE: "//" starts a comment in xcconfig files, so URLs are written as https:/$()/host.
+//
+// Do not commit real keys here. Put them in Config/Local.xcconfig (git-ignored),
+// which is included at the end of this file and overrides anything above.
+
+// Version and build number for the app and the widget extension. App Store Connect requires an
+// extension's versions to match its app's, so bump them here, not in a target's General tab
+// (that writes a per-target override into project.pbxproj).
+MARKETING_VERSION = 1.2
+CURRENT_PROJECT_VERSION = 4
+
+OKO_APP_GROUP = group.pl.bartekk.Oko
+OKO_URL_SCHEME = oko
+
+// Base URL of the Oko proxy server, without a trailing slash or the /v1 prefix.
+OKO_SERVER_URL = https:/$()/YOUR_SERVER_HOST
+
+// Optional, Debug only: a proxy on your Mac for simulator work, e.g. http:/$()/127.0.0.1:8000
+OKO_SERVER_URL_OVERRIDE =
+
+// Simulator-only App Attest bypass token (the proxy must run with OKO_ENV=local). MUST stay empty in Release.
+OKO_DEV_ATTEST_BYPASS_TOKEN =
+
+// Placeholder privacy policy URL shown in Settings → About.
+OKO_PRIVACY_POLICY_URL = https:/$()/example.com/oko/privacy
+
+#include? "Local.xcconfig"

@@ -1,0 +1,2 @@
+# Keeps CRLF line endings: the SSE parser tests depend on them.
+OkoKit/Tests/OkoKitTests/Fixtures/sse/crlf.txt -text

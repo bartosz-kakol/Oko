@@ -1,0 +1,7 @@
+#include "Base.xcconfig"
+
+OKO_APP_ATTEST_ENVIRONMENT = development
+// Debug builds install next to the release app as "Oko Dev" (bundle ID pl.bartekk.Oko.dev, widget
+// pl.bartekk.Oko.dev.OkoWidgets), so they need their own App Group and URL scheme too.
+OKO_APP_GROUP = group.pl.bartekk.Oko.dev
+OKO_URL_SCHEME = oko-dev

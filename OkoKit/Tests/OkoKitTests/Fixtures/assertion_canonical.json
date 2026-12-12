@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "target": "chat",
+      "body": "{\"contract_version\":2}",
+      "timestamp_ms": 1793282580000,
+      "canonical": "OKO1\nchat\neeed0bf7ca96a320d4262965fb2667ce528eab6eed7c4805b9720117e1b8510e\n1793282580000",
+      "client_data_hash_hex": "4f448407762aa5b33dbb21c263c7644c5cb22654ce6cdaf18021c5c25324c31a"
+    },
+    {
+      "target": "tts?voice=kasia&language=pl",
+      "body": "",
+      "timestamp_ms": 1793282580123,
+      "canonical": "OKO1\ntts?voice=kasia&language=pl\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n1793282580123",
+      "client_data_hash_hex": "127d58b3dd490531ecd35fbb6824f5f7b20acfd8fb26a2055759379a080a1bd3"
+    }
+  ]
+}
